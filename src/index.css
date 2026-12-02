@@ -1,0 +1,38 @@
+:root {
+  --primary: #667eea;
+  --secondary: #764ba2;
+  --success: #48bb78;
+  --warning: #ed8936;
+  --danger: #f56565;
+  --bg-light: #f7fafc;
+  --bg-dark: #2d3748;
+  --text-dark: #1a202c;
+  --text-light: #718096;
+  --border: #e2e8f0;
+}
+
+html, body {
+  height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+code {
+  background: var(--bg-dark);
+  color: #68d391;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--bg-dark);
+  color: #68d391;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
