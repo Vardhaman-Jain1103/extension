@@ -5,8 +5,8 @@
 The testing website has been created locally and committed to git. Follow these steps to push to GitHub and deploy.
 
 ---
-##test##
-## Step 1: Create GitHub Repository
+
+## Step 1: Create GitHub Repositorya
 
 ### Option A: Using GitHub Web UI
 1. Go to [github.com/new](https://github.com/new)
