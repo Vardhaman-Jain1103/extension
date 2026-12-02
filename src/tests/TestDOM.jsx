@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import TestCase from '../components/TestCase'
 
 export default function TestDOM({ onIssueFound }) {
@@ -21,7 +21,7 @@ export default function TestDOM({ onIssueFound }) {
         <div className="test-case-content">
           <iframe
             title="Test iframe"
-            srcDoc="<button onclick='alert(\"Clicked in iframe\")'>Click me in iframe</button>"
+            srcDoc={`<button onclick="alert('Clicked in iframe')">Click me in iframe</button>`}
             className="test-iframe"
           />
         </div>
@@ -101,6 +101,29 @@ function CustomButtonComponent() {
     <button className="custom-web-component" onClick={() => alert('Custom component clicked')}>
       Custom Web Component Button
     </button>
+  )
+}
+
+function ShadowDOMTest() {
+  const hostRef = useRef(null)
+
+  useEffect(() => {
+    const host = hostRef.current
+    const shadowRoot = host.shadowRoot || host.attachShadow({ mode: 'open' })
+    const button = document.createElement('button')
+    const handleClick = () => alert('Shadow DOM button clicked')
+
+    button.textContent = 'Shadow DOM Button'
+    button.addEventListener('click', handleClick)
+    shadowRoot.replaceChildren(button)
+
+    return () => button.removeEventListener('click', handleClick)
+  }, [])
+
+  return (
+    <div className="test-case-content">
+      <div ref={hostRef} />
+    </div>
   )
 }
 
